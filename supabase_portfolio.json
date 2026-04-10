@@ -1,0 +1,26 @@
+[
+  {
+    "id": "34e4c2fb-0fca-4efc-8711-8be48ac013d4",
+    "title": "Adiss Tech",
+    "description": "A Modern website for a technology consulting ",
+    "project_url": "https://addisstech.com/",
+    "image": "1767364984205_bsbythuzt.png",
+    "created_at": "2026-01-02T14:43:06.842141+00:00"
+  },
+  {
+    "id": "5597938a-18c7-4b59-9ebc-3db1c915f2fe",
+    "title": "Gravity Ethiopia",
+    "description": "a modern website for a technology consulting ",
+    "project_url": "https://gravityet.com",
+    "image": "1767365333716_z0ve3eunr.png",
+    "created_at": "2026-01-02T14:48:56.158592+00:00"
+  },
+  {
+    "id": "b20c6d17-541d-44c5-b227-0b9e213f6b55",
+    "title": "yetal search",
+    "description": "modern website for a technology consulting ",
+    "project_url": "https://yetal.co/",
+    "image": null,
+    "created_at": "2026-01-02T15:40:46.83841+00:00"
+  }
+]

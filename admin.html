@@ -672,6 +672,14 @@
                         <input type="text" id="portfolio-title" placeholder="Project Title" required>
                     </div>
                     <div class="input-group">
+                        <select id="portfolio-category" required>
+                            <option value="" disabled selected>Select Category</option>
+                            <option value="meedish">Meedish Projects</option>
+                            <option value="gravity">Meedish & Gavity</option>
+                            <option value="globyte">Meedish & Globyte</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
                         <textarea id="portfolio-description" placeholder="Project Description" rows="4" required></textarea>
                     </div>
                     <div class="input-group">
@@ -1431,14 +1439,22 @@
                         ? getPublicUrl('portfolio', item.image)
                         : 'https://via.placeholder.com/100x75/CCC/333?text=No+Image';
                     
+                    let actualCategory = 'meedish';
+                    let actualDescription = item.description || '';
+                    if (actualDescription.includes('||CATEGORY||')) {
+                        const parts = actualDescription.split('||CATEGORY||');
+                        actualDescription = parts[0];
+                        actualCategory = parts[1];
+                    }
+
                     const itemElement = document.createElement('div');
                     itemElement.classList.add('item-list-item');
                     itemElement.innerHTML = `
                         <div class="info">
                             <img src="${imageUrl}" alt="${item.title}">
                             <div class="text-content">
-                                <strong>${item.title}</strong><br>
-                                <small>${item.description.substring(0, 100)}...</small><br>
+                                <strong>${item.title}</strong> <span style="font-size: 0.8rem; padding: 2px 8px; background: var(--gray-200); border-radius: 12px; margin-left: 8px;">${actualCategory === 'gravity' ? 'Meedish & Gavity' : actualCategory === 'globyte' ? 'Meedish & Globyte' : 'Meedish Projects'}</span><br>
+                                <small>${actualDescription.substring(0, 100)}...</small><br>
                                 <small><a href="${item.project_url}" target="_blank">${item.project_url}</a></small>
                             </div>
                         </div>
@@ -1461,9 +1477,13 @@
     portfolioForm.addEventListener('submit', async function(e) {
         e.preventDefault();
         
+        const descriptionValue = document.getElementById('portfolio-description').value;
+        const categoryValue = document.getElementById('portfolio-category').value;
+        const combinedDescription = descriptionValue + '||CATEGORY||' + categoryValue;
+
         const portfolioData = {
             title: document.getElementById('portfolio-title').value,
-            description: document.getElementById('portfolio-description').value,
+            description: combinedDescription,
             project_url: document.getElementById('portfolio-url').value,
             image: document.getElementById('portfolio-image').value || null
         };
@@ -1508,8 +1528,17 @@
             
             if (error) throw error;
             
+            let actualCategory = 'meedish';
+            let actualDescription = item.description || '';
+            if (actualDescription.includes('||CATEGORY||')) {
+                const parts = actualDescription.split('||CATEGORY||');
+                actualDescription = parts[0];
+                actualCategory = parts[1];
+            }
+
             document.getElementById('portfolio-title').value = item.title;
-            document.getElementById('portfolio-description').value = item.description;
+            document.getElementById('portfolio-category').value = actualCategory;
+            document.getElementById('portfolio-description').value = actualDescription;
             document.getElementById('portfolio-url').value = item.project_url;
             document.getElementById('portfolio-image').value = item.image || '';
             document.getElementById('portfolio-edit-id').value = item.id;
